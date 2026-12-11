@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رصد — نظام إدارة الحضور والدرجات المدرسي</title>
+    <meta
+      name="description"
+      content="نظام مدرسي متكامل لإدارة الرصد اليومي للحضور والغياب والدرجات وحساب التقديرات تلقائياً مع تقارير جاهزة للطباعة."
+    />
+    <meta property="og:title" content="رصد — نظام إدارة الحضور والدرجات المدرسي" />
+    <meta
+      property="og:description"
+      content="نظام مدرسي متكامل لإدارة الرصد اليومي للحضور والغياب والدرجات وحساب التقديرات تلقائياً."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app-shell" class="app-shell">
+      <!-- Top Bar (3-Zone Contract) -->
+      <header class="topbar no-print" role="banner">
+        <div class="topbar-inner">
+          <div class="topbar-brand-group">
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="icon-btn mobile-only"
+              aria-label="فتح القائمة الجانبية"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <a href="#top" class="brand-wordmark" id="brand-home-link">رصد</a>
+          </div>
+
+          <nav id="topbar-nav" class="topbar-nav" aria-label="التنقل الرئيسي"></nav>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="btn btn-ghost"
+              aria-label="تبديل المظهر الفاتح والداكن"
+              title="تبديل المظهر"
+            >
+              <span id="theme-icon"></span>
+              <span id="theme-label" class="hide-sm">داكن</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile RTL Navigation Drawer -->
+      <div id="mobile-drawer-backdrop" class="drawer-backdrop no-print" hidden></div>
+      <aside id="mobile-drawer" class="mobile-drawer no-print" aria-label="قائمة الهاتف" hidden>
+        <div class="drawer-header">
+          <span class="drawer-title">القائمة</span>
+          <button type="button" id="close-drawer-btn" class="icon-btn" aria-label="إغلاق القائمة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav id="drawer-nav" class="drawer-nav"></nav>
+      </aside>
+
+      <!-- Workspace Role Switcher & Session Context Toolbar -->
+      <section class="workspace-toolbar no-print" aria-label="تبديل الدور التجريبي">
+        <div class="workspace-toolbar-inner">
+          <div class="role-switcher-group">
+            <span class="toolbar-label">الدور النشط:</span>
+            <div id="role-switcher" class="segmented-control" role="tablist" aria-label="أدوار النظام"></div>
+          </div>
+          <div id="active-user-context" class="user-context-meta"></div>
+        </div>
+      </section>
+
+      <!-- Main Application Viewport -->
+      <main id="app-main" class="app-main" tabindex="-1"></main>
+
+      <!-- Footer -->
+      <footer class="app-footer no-print">
+        <div class="footer-inner">
+          <span id="footer-school-meta" class="footer-meta"></span>
+          <div class="footer-actions">
+            <button type="button" id="reset-demo-btn" class="btn-link-subtle">
+              إعادة ضبط البيانات التجريبية
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal Root & Toast Notifications -->
+    <div id="modal-root" class="modal-root no-print" hidden></div>
+    <div id="toast-root" class="toast-root no-print" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

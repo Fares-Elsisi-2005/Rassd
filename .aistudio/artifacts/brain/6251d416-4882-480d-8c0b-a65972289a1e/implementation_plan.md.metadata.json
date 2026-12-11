@@ -1,0 +1,6 @@
+{
+  "summary":  "Architectural and UX implementation plan for Rasad (رصد), a pure HTML5/CSS3/Vanilla JS Arabic RTL school attendance and grading system covering 5 user roles, 3NF localStorage persistence, live grade/attendance calculations, non-destructive audit logging, and A4 print reports.",
+  "updatedAt":  "2026-12-11T14:12:04.177345372Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
